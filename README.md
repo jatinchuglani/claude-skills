@@ -1,0 +1,29 @@
+# claude-skills
+
+A small collection of reusable [Claude Code](https://claude.com/claude-code) skills and prompt patterns. Everything here is generic — no company-internal names, data, or configuration.
+
+## Skills
+
+Drop a skill file into `~/.claude/skills/` (or a project's `.claude/skills/`) to use it.
+
+### Office file I/O
+Generic readers and writers built on `python-docx`, `python-pptx`, and `openpyxl`. No external references.
+
+- [`read-docx.md`](skills/read-docx.md) — extract text and tables from a `.docx`
+- [`read-pptx.md`](skills/read-pptx.md) — extract slide text and notes from a `.pptx`
+- [`read-xlsx.md`](skills/read-xlsx.md) — extract sheet data from an `.xlsx`
+- [`write-docx.md`](skills/write-docx.md) — markdown → `.docx`
+- [`write-pptx.md`](skills/write-pptx.md) — simple `SLIDE:`-delimited text → `.pptx`
+
+Requires: `pip install python-docx python-pptx openpyxl`
+
+### build-presentation
+[`skills/build-presentation/SKILL.md`](skills/build-presentation/SKILL.md) — a discipline for producing polished, on-brand PPTX decks: load a real template (never blank), extract and use only the template's theme colors + font, size fonts for the actual slide dimensions, design each slide for its message (with mocks/diagrams), kill baked-in background junk, and **render-and-inspect every slide** before calling it done. Bring your own templates.
+
+## Patterns
+
+- [`patterns/llm-wiki-pattern.md`](patterns/llm-wiki-pattern.md) — a convention for having your assistant act as a wiki maintainer: raw sources → LLM-maintained wiki pages → schema, with ingest / query / lint operations. Paste the relevant parts into your `CLAUDE.md`.
+
+## License
+
+MIT (see [LICENSE](LICENSE)).
