@@ -20,6 +20,9 @@ Requires: `pip install python-docx python-pptx openpyxl`
 ### build-presentation
 [`skills/build-presentation/SKILL.md`](skills/build-presentation/SKILL.md) — a discipline for producing polished, on-brand PPTX decks: load a real template (never blank), extract and use only the template's theme colors + font, size fonts for the actual slide dimensions, design each slide for its message (with mocks/diagrams), kill baked-in background junk, and **render-and-inspect every slide** before calling it done. Bring your own templates.
 
+### build-ui-prototype
+[`skills/build-ui-prototype/SKILL.md`](skills/build-ui-prototype/SKILL.md) — a discipline for UI prototypes that match a real shipping product: build on the product's actual design-system stylesheet (never an approximation), restore the theme/token layer CDN builds omit, inline the icon sprite, use only real production labels, **verify against the product's source**, and check the render before handoff. Fill in a short per-product config block once.
+
 ## Patterns
 
 - [`patterns/llm-wiki-pattern.md`](patterns/llm-wiki-pattern.md) — a convention for having your assistant act as a wiki maintainer: raw sources → LLM-maintained wiki pages → schema, with ingest / query / lint operations. Paste the relevant parts into your `CLAUDE.md`.
