@@ -65,7 +65,7 @@ Run this as a subagent so the verbose code reading stays out of the main context
 
 Two repos or two modules often own different screens. Verify against the one that owns the screen you built, not a neighbor.
 
-If source access is unavailable, fall back to a manual checklist: header chrome, control shapes, icon rendering, table density, empty states, and label wording against screenshots of the live product.
+If source access is unavailable, open the live product side by side and run `references/VERIFY_CHECKLIST.md` (header chrome, control shapes, icon rendering, table density, empty states, label wording).
 
 ## Step 3: Verify it renders
 
@@ -82,6 +82,23 @@ Take a screenshot and look at it. Then hand off with a short note: what you buil
 - Strip anything confidential from the data and copy (customer names, internal metrics, roadmap dates). Use plausible fake data.
 - Host only where your organization allows prototypes to live.
 - State plainly that it is a prototype with mock data.
+
+## Step 5: Add Comment Pins for review (default on for anything shared)
+
+Any prototype that goes to reviewers gets **Comment Pins**, so feedback lands on the exact screen and spot instead of scattered across chat threads. Skip it only for a prototype you present live yourself, or if the user says no.
+
+**How:** inline `references/comment-pins.js` in a `<script>` at the end of `<body>` (Track A), or copy it to `public/` and load it from `index.html` (Track B). It has no dependencies and styles itself; override its CSS variables (`--cpins-accent`, `--cpins-font`, ...) to match the design system. It adds a **Comment mode** toggle and a **Comments (N open)** panel at the bottom left. A reviewer clicks a spot and enters a name and note; the pin records screen, x/y, the element clicked, name, text and status (open, resolved or archived; nothing is hard-deleted).
+
+**Screen id.** Pins are grouped per screen, so multi-screen prototypes need `data-screen="setup-step-2"` on each screen's root, or `window.COMMENT_PINS = { project: "...", screen: () => state.screen }` set before the script. Otherwise the id falls back to file name plus URL hash. Always set `project` to a stable slug so pins from different prototypes don't mix.
+
+**Storage: pick the smallest that works.**
+1. **Default: localStorage.** No server, but each reviewer's pins stay in their own browser. Tell reviewers to use **Copy all as text** (paste into the review thread) or **Export JSON** when done.
+2. **Shared store: set `api`.** Routes: `POST {api}/comments`, `GET {api}/comments?project=`, `PUT {api}/comments/:id/resolve|reopen`, `DELETE {api}/comments/:id` (status changes send `Authorization: Bearer <admin token>`). The script tolerates a slow-waking server (35s timeout), keeps unsaved pins on screen (orange) and in localStorage, and distinguishes "server unreachable" from "no comments yet". Building a backend is the user's call; ask first.
+
+**Rules:**
+- Pins are review chrome: exempt from the production-label rule and the Step 2 diff. Load with `?comments=off` for clean screenshots and for the verification pass.
+- Never seed comments with confidential data if the prototype is hosted somewhere broadly visible.
+- In Step 3, also check comment mode: post a pin, refresh, confirm it persists.
 
 ## Maintenance
 

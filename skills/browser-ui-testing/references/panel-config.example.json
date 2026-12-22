@@ -1,0 +1,13 @@
+{
+  "open_label": "Open assistant",
+  "panel_root": "app-assistant-panel",
+  "input": "textarea[aria-label^=\"Chat message\"]",
+  "send_label": "Send",
+  "clear_label": "Clear history",
+  "confirm_label": "Clear History",
+  "agent_menu_label": "Choose agent",
+  "agent_check": "h2",
+  "skip_text": "^(Copy|Like|Dislike|Submit|Tell us more)$|AI and can make mistakes",
+  "retry_text": "Something went wrong",
+  "prompt_prefix": ""
+}
